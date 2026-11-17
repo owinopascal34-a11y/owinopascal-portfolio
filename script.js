@@ -1,0 +1,28 @@
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    menuToggle.textContent = isOpen ? '×' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+      menuToggle.textContent = '☰';
+    });
+  });
+}
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
+
+const whatsappNumber = '';
+const whatsappLink = document.getElementById('whatsapp-link');
+if (whatsappNumber && whatsappLink) {
+  whatsappLink.href = `https://wa.me/${whatsappNumber}`;
+  whatsappLink.textContent = 'Chat with me on WhatsApp';
+}
